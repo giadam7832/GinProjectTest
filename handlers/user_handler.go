@@ -11,7 +11,7 @@ import (
 // ユーザー一覧取得
 func GetUsers(c *gin.Context) {
 	var users []models.User
-	err := config.DB.Select(&users, "SELECT * FROM users")
+	err := config.DB.Select(&users, "SELECT * FROM test_table")
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
