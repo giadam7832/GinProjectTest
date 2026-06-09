@@ -187,7 +187,7 @@ Host github-giadam7832
 3. メモ帳のメニューから **「保存」** をして、メモ帳を閉じます。
 
 > **接続テスト：**
-> PowerShellで `ssh -T github-giadam` と実行してみてください。
+> PowerShellで `ssh -T github-giadam7832` と実行してみてください。
 > `Are you sure you want to continue connecting?` と出たら **`yes`** と打ってエンター。
 > **`Hi giadam7832! You've successfully authenticated...`** と表示されれば、設定は完全に成功です！
 
@@ -206,11 +206,11 @@ git config --local user.email "giadam7832のメールアドレス"
 ```
 
 
-3. **接続先のURLを、先ほど作った「あだ名（github-giadam）」に変更する：**
+3. **接続先のURLを、先ほど作った「あだ名（github-giadam7832）」に変更する：**
 今までの設定を一度キレイにするために、削除して登録し直します。
 ```bash
 git remote remove origin
-git remote add origin git@github-giadam:giadam7832/GinProjectTest.git
+git remote add origin git@github-giadam7832:giadam7832/GinProjectTest.git
 
 ```
 
