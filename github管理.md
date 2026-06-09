@@ -174,17 +174,13 @@ notepad ~/.ssh/config
 2. 開いたメモ帳に、以下のテキストをそのまま貼り付けます。
 
 ```text
-# ---- 既存のアカウント設定（NEU-xxx用：これがあるから古い環境が壊れません） ----
-Host github.com
+# ==========================================
+# 今回のプロジェクトB（giadam7832専用の設定）
+# ==========================================
+Host github-giadam7832
   HostName github.com
   User git
-  IdentityFile ~/.ssh/id_ed25519
-
-# ---- 【新規】giadam7832 専用の設定（あだ名：github-giadam） ----
-Host github-giadam
-  HostName github.com
-  User git
-  IdentityFile ~/.ssh/id_ed25519_giadam7832
+  IdentityFile ~/.ssh/id_ed25519_wjf7832
 
 ```
 
