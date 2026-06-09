@@ -112,3 +112,123 @@ git push -u origin main
 これで常にGitHub側へ最新のコードがバックアップ（同期）されていきます。
 
 まずは最初のプッシュまで、試してみてください！途中でエラーメッセージなどが出たら、どのステップで何が出たか教えてくださいね。
+
+
+Windows 11の環境ですね！承知いたしました。
+Windows 11の「コマンドプロンプト」や「PowerShell」の実際の挙動に合わせて、不要な説明を省き、**これだけやれば絶対に成功する最短手順**としてもう一度整理しました。
+
+焦らず、以下の**4つのステップ**を1つずつ進めていきましょう。
+
+---
+
+
+
+## 🛠️  SSH コミット　 Windows 11での完全分離手順（決定版）
+
+### ステップ1：`giadam7832` 専用の鍵を作る
+
+1. 画面下の「スタートボタン」の横にある虫眼鏡マークから **「PowerShell」** を検索して開きます。
+2. 以下のコマンドをそのまま貼り付けてエンターキーを押します。（※メールアドレスはご自身のものに書き換えてください）
+```powershell
+cd ~
+ssh-keygen -t ed25519 -C "giadam7832のメールアドレス" -f ~/.ssh/id_ed25519_giadam7832
+
+```
+
+
+3. `Enter passphrase` と2回聞かれますが、**何も入力せずにエンターキーを2回** 押します。
+4. これで、Windowsのあなたのアカウントフォルダ内の `.ssh` という隠しフォルダに、新しく鍵が作られます。
+
+---
+
+### ステップ2：GitHub（giadam7832）に鍵を登録する
+
+1. 先ほど作った鍵（公開鍵）の中身をPowerShellに表示させます。以下のコマンドを実行してください。
+```powershell
+cat ~/.ssh/id_ed25519_giadam7832.pub
+
+```
+
+
+2. 画面に `ssh-ed25519 AAAA...` から始まる長い文字列が表示されるので、それを**すべて選択してコピー**します。
+3. ブラウザで **`giadam7832` のGitHubアカウント**にログインします。
+4. 画面右上の丸いアイコン ＞ **Settings** ＞ 左メニューの **SSH and GPG keys** を開きます。
+5. 緑色の **New SSH key** ボタンをクリックします。
+6. **Title** には「Win11-VSCode」などと入力し、**Key** の欄に先ほどコピーした文字列をそのまま貼り付けます。
+7. **Add SSH key** を押して保存します。
+
+---
+
+### ステップ3：Windows内に切り替えルール（Config）を作る
+
+1. メモ帳（Notepad）を使って、ルールを書くファイルを開きます。PowerShellで以下を実行すると一発で開けます。
+```powershell
+notepad ~/.ssh/config
+
+```
+
+
+* ※「ファイルが見つかりません。新しく作成しますか？」と出たら「はい」を押してください。
+
+
+2. 開いたメモ帳に、以下のテキストをそのまま貼り付けます。
+
+```text
+# ---- 既存のアカウント設定（NEU-xxx用：これがあるから古い環境が壊れません） ----
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519
+
+# ---- 【新規】giadam7832 専用の設定（あだ名：github-giadam） ----
+Host github-giadam
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_giadam7832
+
+```
+
+3. メモ帳のメニューから **「保存」** をして、メモ帳を閉じます。
+
+> **接続テスト：**
+> PowerShellで `ssh -T github-giadam` と実行してみてください。
+> `Are you sure you want to continue connecting?` と出たら **`yes`** と打ってエンター。
+> **`Hi giadam7832! You've successfully authenticated...`** と表示されれば、設定は完全に成功です！
+
+---
+
+### ステップ4：VS Codeでプロジェクトの設定をしてプッシュする
+
+最後は、今開発しているVS Codeの画面に移ります。
+
+1. **VS Codeで今回のプロジェクトフォルダを開き、下の「ターミナル」を開きます。**
+2. **このフォルダ限定の「名前」を設定する（重要）：**
+```bash
+git config --local user.name "giadam7832"
+git config --local user.email "giadam7832のメールアドレス"
+
+```
+
+
+3. **接続先のURLを、先ほど作った「あだ名（github-giadam）」に変更する：**
+今までの設定を一度キレイにするために、削除して登録し直します。
+```bash
+git remote remove origin
+git remote add origin git@github-giadam:giadam7832/GinProjectTest.git
+
+```
+
+
+4. **いつもの手順でプッシュする：**
+```bash
+git add .
+git commit -m "first commit"
+git push -u origin main
+
+```
+
+
+
+---
+
+これで、既存の `NEU-xxx` の環境には一切影響を及ぼさず、今回のプロジェクトだけを完全に `giadam7832` として安全に管理・送信できるようになります！
